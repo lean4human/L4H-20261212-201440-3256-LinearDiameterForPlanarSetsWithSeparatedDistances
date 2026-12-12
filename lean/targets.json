@@ -24,6 +24,30 @@
           "value": "线性下界将确定最小直径的增长阶。直线上等距排列给出线性上界，不同距离定理给出的下界与它相差一个对数因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Distinct points at distance one and distinct distance values exactly one apart satisfy the hypotheses. The size comparison includes equality with the threshold. The threshold can always be increased to two to omit the empty set and singletons.",
+        "correspondence": {
+          "conclusion": "One positive real constant and one natural-number threshold must work for every admissible set of at least that size. The diameter must strictly exceed the constant times the set's cardinality.",
+          "correspondence": "The universal point-set bound is equivalent to the bound on the minimum diameter at each sufficiently large cardinality. The revised target separates the zero-distance comparison from the comparisons between positive distances. The English and Chinese frozen statements give the same two hypotheses and the same strict inequality.",
+          "definitions": "The target uses a finite set in the two-dimensional real Euclidean space. Its size is the cardinality of the finite set, and its diameter is the metric diameter of the underlying set.",
+          "hypotheses": "Distances between distinct members are at least one. Two different values taken by such distances have absolute difference at least one.",
+          "reviewer": "site-review-CRs4n_A7wvnHBIw7jODJh-sBJCb3GMUmXJq5jXX0Las",
+          "scope": "The target covers the planar linear-bound conjecture as posed in 1985. The eventual bound by the number of points minus one and the exact minimum at each size are separate questions raised in the 1995 restatement.",
+          "source_statement": "Paul Erdős states the unit separation assumptions in Problem 5 on page 8 of his 1985 paper and asks for a strict linear lower bound on the planar minimum diameter on page 9. Erdős Problem 100 restates that question."
+        },
+        "dependencies": "Mathlib supplies the Euclidean metric, finite-set cardinality, and metric diameter. The fixed Formal Conjectures declaration supplies a statement comparison. Kanold and Guth–Katz supply the partial bounds cited for context.",
+        "domains": "Points have two real Euclidean coordinates. Sizes and the threshold are natural numbers, while distances, diameter, and the positive constant are real numbers.",
+        "evidence": {
+          "audit_sha256": "01f1ab0b292aaf87236ce65d8a19a0c7c7f455d60785ccf9a54ca2ceebc75a38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78959a9bca9f1ff12383d1753e99cb233631a5659a7b289d2e3cfb1ba1660dd1"
+        },
+        "nonvacuity": "For every positive size, consecutive integer points on a line meet both separation conditions. Every threshold therefore admits examples of all larger sizes.",
+        "preparer": "site-publication-1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
+        "reviewer": "site-review-CRs4n_A7wvnHBIw7jODJh-sBJCb3GMUmXJq5jXX0Las",
+        "source_sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5",
+        "target_digest": "3348c3760bedf056af6a66d8dd6a0f2ca38ebc8c329e60f637ab8997ea736f50"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
         "sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3348c3760bedf056af6a66d8dd6a0f2ca38ebc8c329e60f637ab8997ea736f50"
     }
   }
