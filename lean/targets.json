@@ -31,8 +31,8 @@
         "locator": "Problems and results in combinatorial geometry, pp. 8–9, Problem 5, equation (18) and the conjecture immediately following the definition of the planar minimum diameter.",
         "path": "README.md",
         "prior_credit": "Hans-Joachim Kanold proved a power-law lower bound and a linear bound in the case where the minimum distance is at most the minimum gap. Larry Guth and Nets Hawk Katz proved the distinct-distance theorem from which the general near-linear diameter bound follows.",
-        "revision": "364fd2a6630ed2e4c93895f016773f898ca99ada",
-        "sha256": "ff7ebd1cfb6dd5f241b7194674692e0ee2f26b5070e69b36c03c95532bc83927"
+        "revision": "1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
+        "sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5"
       },
       "state": "preparing",
       "target_digest": "3348c3760bedf056af6a66d8dd6a0f2ca38ebc8c329e60f637ab8997ea736f50"
