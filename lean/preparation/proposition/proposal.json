@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The set $A\\subseteq\\mathbb{R}^2$ is finite and has $n$ points.",
+      "id": "finite-planar-sets",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\nlet admissible : Finset Plane → Prop := fun A =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance between any two different points of $A$ is at least $1$.",
+      "id": "unit-point-separation",
+      "lean_fragment": "(∀ x ∈ A, ∀ y ∈ A, x ≠ y → 1 ≤ dist x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any two unequal values among these distances differ by at least $1$. Different pairs may determine the same distance.",
+      "id": "unit-gap-between-unequal-distances",
+      "lean_fragment": "  (∀ x ∈ A, ∀ y ∈ A, ∀ u ∈ A, ∀ v ∈ A,\n    x ≠ y → u ≠ v → dist x y ≠ dist u v →\n      1 ≤ |dist x y - dist u v|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist an absolute constant $C>0$ and a threshold $N$ such that every set $A$ of $n\\ge N$ points in the Euclidean plane satisfying the conditions below",
+      "id": "uniform-constant-and-threshold",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ A : Finset Plane,\n  N ≤ A.card → admissible A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has $\\operatorname{diam}(A)>Cn$?",
+      "id": "strict-linear-diameter-bound",
+      "lean_fragment": "C * (A.card : ℝ) < Metric.diam (A : Set Plane)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the conjecture with one positive constant and one size threshold for all admissible planar point sets. It allows several pairs of points to realize the same distance.",
+      "credit": "Paul Erdős posed the conjecture in his 1985 paper. Hans-Joachim Kanold proved a power-law lower bound and a linear bound under an additional condition on the least distance. Larry Guth and Nets Hawk Katz proved the distinct-distance theorem that yields a diameter lower bound within a logarithmic factor of linear.",
+      "motivation": "Unit-spaced points on a line have diameter one less than their number. A linear lower bound would determine the growth rate of the smallest possible diameter.",
+      "statement": "Do there exist an absolute constant $C>0$ and a threshold $N$ such that every set $A$ of $n\\ge N$ points in the Euclidean plane satisfying the conditions below has $\\operatorname{diam}(A)>Cn$?",
+      "title": "Erdős’s linear diameter conjecture for planar sets with separated distances"
+    },
+    "zh": {
+      "contribution": "Lean 陈述用一个正的常数和一个点数阈值表述猜想，并将它们统一用于所有符合条件的平面点集。多个点对可以产生同一个距离值。",
+      "credit": "保罗·埃尔德什在一九八五年的论文中提出了这一猜想。汉斯-约阿希姆·卡诺尔德证明了幂次下界，并在最小点距满足附加条件时给出线性下界。拉里·格思与内茨·霍克·卡茨证明了不同距离定理，由此得到与线性界相差一个对数因子的直径下界。",
+      "motivation": "在直线上以单位间距排列点，所得直径比点数少一。线性下界将确定最小可能直径的增长阶。",
+      "statement": "是否存在绝对常数 $C>0$ 和阈值 $N$，使得欧氏平面中每个满足下列条件、且含有 $n\\ge N$ 个点的集合 $A$ 都有 $\\operatorname{diam}(A)>Cn$？",
+      "title": "埃尔德什关于距离值分离的平面点集的线性直径下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3256-LinearDiameterForPlanarSetsWithSeparatedDistances",
+  "review_scope": {
+    "boundary_cases": "Distinct points at distance one and distinct distance values exactly one apart satisfy the hypotheses. The size comparison includes equality with the threshold. The threshold can always be increased to two to omit the empty set and singletons.",
+    "correspondence": {
+      "conclusion": "One positive real constant and one natural-number threshold must work for every admissible set of at least that size. The diameter must strictly exceed the constant times the set's cardinality.",
+      "correspondence": "The universal point-set bound is equivalent to the bound on the minimum diameter at each sufficiently large cardinality. The revised target separates the zero-distance comparison from the comparisons between positive distances. The English and Chinese frozen statements give the same two hypotheses and the same strict inequality.",
+      "definitions": "The target uses a finite set in the two-dimensional real Euclidean space. Its size is the cardinality of the finite set, and its diameter is the metric diameter of the underlying set.",
+      "hypotheses": "Distances between distinct members are at least one. Two different values taken by such distances have absolute difference at least one.",
+      "reviewer": "site-review-CRs4n_A7wvnHBIw7jODJh-sBJCb3GMUmXJq5jXX0Las",
+      "scope": "The target covers the planar linear-bound conjecture as posed in 1985. The eventual bound by the number of points minus one and the exact minimum at each size are separate questions raised in the 1995 restatement.",
+      "source_statement": "Paul Erdős states the unit separation assumptions in Problem 5 on page 8 of his 1985 paper and asks for a strict linear lower bound on the planar minimum diameter on page 9. Erdős Problem 100 restates that question."
+    },
+    "dependencies": "Mathlib supplies the Euclidean metric, finite-set cardinality, and metric diameter. The fixed Formal Conjectures declaration supplies a statement comparison. Kanold and Guth–Katz supply the partial bounds cited for context.",
+    "domains": "Points have two real Euclidean coordinates. Sizes and the threshold are natural numbers, while distances, diameter, and the positive constant are real numbers.",
+    "nonvacuity": "For every positive size, consecutive integer points on a line meet both separation conditions. Every threshold therefore admits examples of all larger sizes.",
+    "preparer": "site-publication-1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
+    "reviewer": "site-review-CRs4n_A7wvnHBIw7jODJh-sBJCb3GMUmXJq5jXX0Las",
+    "source_sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5",
+    "target_digest": "3348c3760bedf056af6a66d8dd6a0f2ca38ebc8c329e60f637ab8997ea736f50"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problems and results in combinatorial geometry, pp. 8–9, Problem 5, equation (18) and the conjecture immediately following the definition of the planar minimum diameter.",
+    "path": "README.md",
+    "prior_credit": "Hans-Joachim Kanold proved a power-law lower bound and a linear bound in the case where the minimum distance is at most the minimum gap. Larry Guth and Nets Hawk Katz proved the distinct-distance theorem from which the general near-linear diameter bound follows.",
+    "revision": "1ab0d0831b1fbe1c33f749f01e568681d17c4f09",
+    "sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5"
+  },
+  "source_digest": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5",
+  "sources": {
+    "README.md": {
+      "sha256": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Plane := EuclideanSpace ℝ (Fin 2)\nlet admissible : Finset Plane → Prop := fun A =>\n  (∀ x ∈ A, ∀ y ∈ A, x ≠ y → 1 ≤ dist x y) ∧\n  (∀ x ∈ A, ∀ y ∈ A, ∀ u ∈ A, ∀ v ∈ A,\n    x ≠ y → u ≠ v → dist x y ≠ dist u v →\n      1 ≤ |dist x y - dist u v|)\n∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ A : Finset Plane,\n  N ≤ A.card → admissible A →\n    C * (A.card : ℝ) < Metric.diam (A : Set Plane)\n)\n",
+    "state": "preparing",
+    "target_digest": "3348c3760bedf056af6a66d8dd6a0f2ca38ebc8c329e60f637ab8997ea736f50"
+  },
+  "target_id": "proposition"
+}

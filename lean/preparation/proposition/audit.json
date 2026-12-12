@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite-set type includes the empty set and singletons. The threshold may exclude both.",
+      "clause": "finite-planar-sets",
+      "conclusion": "The same set supplies the cardinality and the carrier of the diameter.",
+      "definitions": "EuclideanSpace with real scalars and two coordinates carries the Euclidean metric. The size of the set is its finite cardinality.",
+      "dependencies": "Mathlib provides EuclideanSpace, Finset, and the coercion from a finite set to its underlying set.",
+      "hypotheses": "Membership in the finite set determines which points enter the distance conditions.",
+      "nonvacuity": "The plane contains a row of consecutive integer points of every positive length.",
+      "quantifiers": "The target ranges over every finite set in the plane.",
+      "scope_and_credit": "Page 8 begins in arbitrary dimension. Page 9 selects dimension two for Erdős's linear conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-pair has distance zero and lies outside the positive-distance condition.",
+      "clause": "unit-point-separation",
+      "conclusion": "The weak inequality requires distance at least one, including distance exactly one.",
+      "definitions": "The distance is the Euclidean distance between the two members.",
+      "dependencies": "In the upstream predicate, comparing a distinct pair with a self-pair gives this condition because the self-distance is zero.",
+      "hypotheses": "The endpoint inequality selects precisely the pairs that determine positive distances.",
+      "nonvacuity": "Two points at unit distance satisfy the condition with equality. Two points half a unit apart fail it even though they determine only one positive distance.",
+      "quantifiers": "The condition applies to every ordered pair of members with distinct endpoints.",
+      "scope_and_credit": "Erdős places the minimum distance requirement in the sentence immediately before equation (18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing a pair preserves its distance. Pairs with equal lengths impose no gap condition.",
+      "clause": "unit-gap-between-unequal-distances",
+      "conclusion": "Each pair of unequal distance values differs by at least one. Equal values remain allowed.",
+      "definitions": "The real absolute difference of the two Euclidean distances measures their separation.",
+      "dependencies": "Together with the unit point bound, this clause recovers the upstream predicate. A comparison with one zero value uses the point bound, and a comparison with two positive values uses this clause.",
+      "hypotheses": "Each pair has distinct endpoints, and the two distance values must differ for the inequality to apply.",
+      "nonvacuity": "Three consecutive integer points realize distance one twice and distance two once. Those two values meet the gap condition with equality.",
+      "quantifiers": "The condition ranges over all four endpoint choices in the finite set and allows the two pairs to share points.",
+      "scope_and_credit": "Equation (18) gives exactly the alternative of equal distance values or an absolute difference of at least one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A set with cardinality equal to the threshold enters the assertion whenever it is admissible.",
+      "clause": "uniform-constant-and-threshold",
+      "conclusion": "One choice of the witnesses must serve all such sets at every sufficiently large size.",
+      "definitions": "The number of points is the natural cardinality of the quantified finite set.",
+      "dependencies": "For natural sizes, the upstream eventuality at the top filter is equivalent to a fixed natural threshold. Instantiating its exact-size premise with the cardinality gives the frozen universal form.",
+      "hypotheses": "A set enters the conclusion when its cardinality is at least the threshold and it satisfies both separation conditions.",
+      "nonvacuity": "The integer row construction supplies admissible sets at every positive size above any proposed threshold.",
+      "quantifiers": "The positive constant and natural threshold are chosen before the universal quantifier over finite planar sets.",
+      "scope_and_credit": "Erdős's page 9 definition takes the minimum over all admissible sets at each size, which yields the universal point-set assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the product fails the displayed inequality for that choice of constant.",
+      "clause": "strict-linear-diameter-bound",
+      "conclusion": "The product of the constant and the cardinality is strictly smaller than the diameter.",
+      "definitions": "The metric diameter of a finite set with at least two points is the greatest pairwise distance. The cardinality is cast to a real number for multiplication by the constant.",
+      "dependencies": "Mathlib supplies Metric.diam on the underlying set. The frozen inequality uses the same direction and strictness as the fixed upstream declaration and the conjecture on page 9.",
+      "hypotheses": "The same positive constant, cardinality threshold, and two distance conditions remain in force.",
+      "nonvacuity": "For the row of consecutive integers the diameter is one less than the size, providing an upper bound for the minimum diameter at that size.",
+      "quantifiers": "The same strict inequality is asserted for each admissible set at or above the common threshold.",
+      "scope_and_credit": "Kanold's Theorem 2 gives a linear bound when the least distance is at most the smallest gap between distance values. Guth and Katz's Theorem 1.1 gives a general lower bound for the count of distinct distances. The unit minimum and unit gaps make the diameter at least that count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78959a9bca9f1ff12383d1753e99cb233631a5659a7b289d2e3cfb1ba1660dd1",
+  "repository": "lean4human/L4H-20261212-201440-3256-LinearDiameterForPlanarSetsWithSeparatedDistances",
+  "reviewer_operation": "site-review-CRs4n_A7wvnHBIw7jODJh-sBJCb3GMUmXJq5jXX0Las",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős's Problems and results in combinatorial geometry, Problem 5, page 8, requires unit point separation and states the equal-or-unit-gap condition in equation (18). Page 9 defines the minimum over admissible sets of each size and states the strict conjecture D₂(n) > cn. At each positive size the minimum is attained. Translating one point to the origin and bounding the diameter by that of the integer row restricts minimization to a nonempty compact set of configurations with closed separation constraints. The strict bound on the minimum therefore gives the strict bound for every admissible set and conversely. The frozen English and Chinese wording both express an absolute positive constant, a threshold including its endpoint, and a strict linear lower bound. Formal Conjectures at commit 9bc65daced6ad17f08f3fada894af359ce75c38b uses an eventual quantifier over natural sizes and permits zero in its distance comparisons. Among unequal values, comparing zero with a positive distance gives the unit point bound, and comparing two positive values gives the unit gap bound. The 1995 questions about the eventual bound by the size minus one and the exact minimum have separate scope. The saved references credit Erdős for the conjecture and Kanold and Guth–Katz for partial bounds. The supplied KaTeX build rendered all ten English formulas and all nine Chinese formulas. Their shared formulas produced identical MathML.",
+  "source_digest": "773a634d78fca3858ee02c6cb1f5c479b0a11e9cfccab4df0d8e417d2257b5b5",
+  "target_id": "proposition"
+}
